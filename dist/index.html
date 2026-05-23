@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Aoi</title>
+    <script>
+        // Check for saved user preference on page load
+        const userTheme = localStorage.getItem('theme');
+        if (userTheme === 'dark') {
+            document.documentElement.classList.add('dark-mode');
+        } else if (userTheme === 'light') {
+            document.documentElement.classList.add('light-mode');
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <button class="expand-toggle" onclick="toggleSidebar()">☰</button>
+            <span class="inline-title">History</span>
+            <input type="text" id="menuSearchInput" placeholder="Search History" oninput="filterMenu()">
+            <!-- Historical searches list -->
+            <ul id="history" class="history-list">
+                <!-- Dynamic search history will be appended here -->
+            </ul>
+        </aside>
+
+        <div class="side-button-container">
+            <!-- Button to display bookmarked articles -->
+            <button id="viewBookmarksButton" title="View Bookmarks" onclick="viewBookmarkedArticles()">
+                <i class="fa-regular fa-bookmark fa-lg"></i>
+            </button>
+
+            <!-- Button to toggle between light and dark mode -->
+            <button id="toggleThemeButton" title="Switch Theme" onclick="toggleTheme()">
+                <i class="fa-solid fa-circle-half-stroke fa-lg"></i>
+            </button>
+
+            <!-- Button to toggle between light and dark mode -->
+            <button id="settingButton" title="Seach Settings" onclick="openSettings()">
+                <i class="fa-solid fa-gears"></i>
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <button class="search-button" onclick="performSearch()">
+                        <i class="fa-brands fa-searchengin fa-lg"></i>
+                    </button>
+                    <input type="text" id="searchInput" placeholder="Search News Topic">
+                    <button class="advanced-search" onclick="openAdvancedSearch()">
+                        <i class="fa-solid fa-toolbox fa-lg"></i>
+                    </button>
+                </div>
+                
+                <!-- Sub-options below search bar -->
+                <div class="search-options">
+                    <div class="option-container">
+                        <div class="option" style="color: orange;" onclick="toggleDropdown('categoryDropdown')">
+                            <i class="fa-solid fa-sitemap"></i>
+                            Category
+                        </div>
+                        <div id="categoryDropdown" class="dropdown">
+                            <!-- Category menu content -->
+                            <input type="checkbox" id="science" name="category" value="science"> Science <br>
+                            <input type="checkbox" id="sports" name="category" value="sports"> Sports <br>
+                            <input type="checkbox" id="business" name="category" value="business"> Business <br>
+                            <input type="checkbox" id="health" name="category" value="health"> Health <br>
+                            <input type="checkbox" id="entertainment" name="category" value="entertainment"> Entertainment <br>
+                            <input type="checkbox" id="tech" name="category" value="tech"> Tech <br>
+                            <input type="checkbox" id="politics" name="category" value="politics"> Politics <br>
+                            <input type="checkbox" id="food" name="category" value="food"> Food <br>
+                            <input type="checkbox" id="travel" name="category" value="travel"> Travel <br>
+                            <button class="clear-button">
+                                <i class="fa-solid fa-eraser"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                    <div class="option-container">
+                        <div class="option" style="color: var(--time-color);" onclick="toggleDropdown('timeDropdown')">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            Time
+                        </div>
+                        <div id="timeDropdown" class="dropdown">
+                            <div class="time-mode">
+                                <label>
+                                    <input type="radio" name="timeMode" id="fromToMode" onclick="toggleTimeInputs('fromTo')"> From-To
+                                </label>
+                                <br>
+                                <label>
+                                    <input type="radio" name="timeMode" id="onMode" onclick="toggleTimeInputs('on')"> On
+                                </label>
+                            </div>
+                            <div id="fromToInputs" class="time-input-group">
+                                <label>From: <input type="date" id="fromDate" disabled></label><br>
+                                <label>To: <input type="date" id="toDate" disabled></label><br>
+                            </div>
+                            <div id="onInput" class="time-input-group">
+                                <label>On: <input type="date" id="onDate" disabled></label><br>
+                            </div>
+                            <button class="clear-button">
+                                <i class="fa-solid fa-eraser"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>                    
+                    <div class="option-container">
+                        <div class="option" style="color: var(--locale-color);" onclick="toggleDropdown('localeDropdown')">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            Locale
+                        </div>
+                        <div id="localeDropdown" class="dropdown">
+                            <!-- Locale menu content -->
+                            <input type="text" placeholder="Search country..." id="searchCountry" class="dropdown-search"><br>
+                            <div id="localeList">
+                                <div><label><input type="checkbox" id="ar" name="locale" value="Argentina"> Argentina</label></div>
+                                <div><label><input type="checkbox" id="am" name="locale" value="Armenia"> Armenia</label></div>
+                                <div><label><input type="checkbox" id="au" name="locale" value="Australia"> Australia</label></div>
+                                <div><label><input type="checkbox" id="at" name="locale" value="Austria"> Austria</label></div>
+                                <div><label><input type="checkbox" id="by" name="locale" value="Belarus"> Belarus</label></div>
+                                <div><label><input type="checkbox" id="be" name="locale" value="Belgium"> Belgium</label></div>
+                                <div><label><input type="checkbox" id="bo" name="locale" value="Bolivia"> Bolivia</label></div>
+                                <div><label><input type="checkbox" id="br" name="locale" value="Brazil"> Brazil</label></div>
+                                <div><label><input type="checkbox" id="bg" name="locale" value="Bulgaria"> Bulgaria</label></div>
+                                <div><label><input type="checkbox" id="ca" name="locale" value="Canada"> Canada</label></div>
+                                <div><label><input type="checkbox" id="cl" name="locale" value="Chile"> Chile</label></div>
+                                <div><label><input type="checkbox" id="cn" name="locale" value="China"> China</label></div>
+                                <div><label><input type="checkbox" id="co" name="locale" value="Colombia"> Colombia</label></div>
+                                <div><label><input type="checkbox" id="hr" name="locale" value="Croatia"> Croatia</label></div>
+                                <div><label><input type="checkbox" id="cz" name="locale" value="Czechia"> Czechia</label></div>
+                                <div><label><input type="checkbox" id="ec" name="locale" value="Ecuador"> Ecuador</label></div>
+                                <div><label><input type="checkbox" id="eg" name="locale" value="Egypt"> Egypt</label></div>
+                                <div><label><input type="checkbox" id="fr" name="locale" value="France"> France</label></div>
+                                <div><label><input type="checkbox" id="de" name="locale" value="Germany"> Germany</label></div>
+                                <div><label><input type="checkbox" id="gr" name="locale" value="Greece"> Greece</label></div>
+                                <div><label><input type="checkbox" id="hn" name="locale" value="Honduras"> Honduras</label></div>
+                                <div><label><input type="checkbox" id="hk" name="locale" value="Hong Kong"> Hong Kong</label></div>
+                                <div><label><input type="checkbox" id="in" name="locale" value="India"> India</label></div>
+                                <div><label><input type="checkbox" id="id" name="locale" value="Indonesia"> Indonesia</label></div>
+                                <div><label><input type="checkbox" id="ir" name="locale" value="Iran"> Iran</label></div>
+                                <div><label><input type="checkbox" id="ie" name="locale" value="Ireland"> Ireland</label></div>
+                                <div><label><input type="checkbox" id="il" name="locale" value="Israel"> Israel</label></div>
+                                <div><label><input type="checkbox" id="it" name="locale" value="Italy"> Italy</label></div>
+                                <div><label><input type="checkbox" id="jp" name="locale" value="Japan"> Japan</label></div>
+                                <div><label><input type="checkbox" id="kr" name="locale" value="Korea"> Korea</label></div>
+                                <div><label><input type="checkbox" id="mx" name="locale" value="Mexico"> Mexico</label></div>
+                                <div><label><input type="checkbox" id="nl" name="locale" value="Netherlands"> Netherlands</label></div>
+                                <div><label><input type="checkbox" id="nz" name="locale" value="New Zealand"> New Zealand</label></div>
+                                <div><label><input type="checkbox" id="ni" name="locale" value="Nicaragua"> Nicaragua</label></div>
+                                <div><label><input type="checkbox" id="pk" name="locale" value="Pakistan"> Pakistan</label></div>
+                                <div><label><input type="checkbox" id="pa" name="locale" value="Panama"> Panama</label></div>
+                                <div><label><input type="checkbox" id="pe" name="locale" value="Peru"> Peru</label></div>
+                                <div><label><input type="checkbox" id="pl" name="locale" value="Poland"> Poland</label></div>
+                                <div><label><input type="checkbox" id="pt" name="locale" value="Portugal"> Portugal</label></div>
+                                <div><label><input type="checkbox" id="qa" name="locale" value="Qatar"> Qatar</label></div>
+                                <div><label><input type="checkbox" id="ro" name="locale" value="Romania"> Romania</label></div>
+                                <div><label><input type="checkbox" id="ru" name="locale" value="Russia"> Russia</label></div>
+                                <div><label><input type="checkbox" id="sa" name="locale" value="Saudi Arabia"> Saudi Arabia</label></div>
+                                <div><label><input type="checkbox" id="za" name="locale" value="South Africa"> South Africa</label></div>
+                                <div><label><input type="checkbox" id="es" name="locale" value="Spain"> Spain</label></div>
+                                <div><label><input type="checkbox" id="ch" name="locale" value="Switzerland"> Switzerland</label></div>
+                                <div><label><input type="checkbox" id="sy" name="locale" value="Syria"> Syria</label></div>
+                                <div><label><input type="checkbox" id="tw" name="locale" value="Taiwan"> Taiwan</label></div>
+                                <div><label><input type="checkbox" id="th" name="locale" value="Thailand"> Thailand</label></div>
+                                <div><label><input type="checkbox" id="tr" name="locale" value="Turkey"> Turkey</label></div>
+                                <div><label><input type="checkbox" id="ua" name="locale" value="Ukraine"> Ukraine</label></div>
+                                <div><label><input type="checkbox" id="gb" name="locale" value="United Kingdom"> United Kingdom</label></div>
+                                <div><label><input type="checkbox" id="us" name="locale" value="United States"> United States</label></div>
+                                <div><label><input type="checkbox" id="uy" name="locale" value="Uruguay"> Uruguay</label></div>
+                                <div><label><input type="checkbox" id="ve" name="locale" value="Venezuela"> Venezuela</label></div>
+                            </div>
+                            <button class="clear-button">
+                                <i class="fa-solid fa-eraser"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                    <div class="option-container">
+                        <div class="option" style="color: violet;" onclick="toggleDropdown('languageDropdown')">
+                            <i class="fa-solid fa-language"></i>
+                            Language
+                        </div>
+                        <div id="languageDropdown" class="dropdown">
+                            <!-- Language menu content -->
+                            <input type="text" placeholder="Search language..." id="searchLanguage" class="dropdown-search"><br>
+                            <div id="languageList">
+                                <div><label><input type="checkbox" id="multiLang" name="language" value="Multiple"> Multiple languages</label></div>
+                                <div><label><input type="checkbox" id="arLang" name="language" value="Arabic"> Arabic</label></div>
+                                <div><label><input type="checkbox" id="bgLang" name="language" value="Bulgarian"> Bulgarian</label></div>
+                                <div><label><input type="checkbox" id="bnLang" name="language" value="Bengali"> Bengali</label></div>
+                                <div><label><input type="checkbox" id="csLang" name="language" value="Czech"> Czech</label></div>
+                                <div><label><input type="checkbox" id="daLang" name="language" value="Danish"> Danish</label></div>
+                                <div><label><input type="checkbox" id="deLang" name="language" value="German"> German</label></div>
+                                <div><label><input type="checkbox" id="elLang" name="language" value="Greek"> Greek</label></div>
+                                <div><label><input type="checkbox" id="enLang" name="language" value="English"> English</label></div>
+                                <div><label><input type="checkbox" id="esLang" name="language" value="Spanish"> Spanish</label></div>
+                                <div><label><input type="checkbox" id="etLang" name="language" value="Estonian"> Estonian</label></div>
+                                <div><label><input type="checkbox" id="faLang" name="language" value="Persian"> Persian (Farsi)</label></div>
+                                <div><label><input type="checkbox" id="fiLang" name="language" value="Finnish"> Finnish</label></div>
+                                <div><label><input type="checkbox" id="frLang" name="language" value="French"> French</label></div>
+                                <div><label><input type="checkbox" id="heLang" name="language" value="Hebrew"> Hebrew</label></div>
+                                <div><label><input type="checkbox" id="hiLang" name="language" value="Hindi"> Hindi</label></div>
+                                <div><label><input type="checkbox" id="hrLang" name="language" value="Croatian"> Croatian</label></div>
+                                <div><label><input type="checkbox" id="huLang" name="language" value="Hungarian"> Hungarian</label></div>
+                                <div><label><input type="checkbox" id="idLang" name="language" value="Indonesian"> Indonesian</label></div>
+                                <div><label><input type="checkbox" id="itLang" name="language" value="Italian"> Italian</label></div>
+                                <div><label><input type="checkbox" id="jaLang" name="language" value="Japanese"> Japanese</label></div>
+                                <div><label><input type="checkbox" id="koLang" name="language" value="Korean"> Korean</label></div>
+                                <div><label><input type="checkbox" id="ltLang" name="language" value="Lithuanian"> Lithuanian</label></div>
+                                <div><label><input type="checkbox" id="nlLang" name="language" value="Dutch"> Dutch</label></div>
+                                <div><label><input type="checkbox" id="noLang" name="language" value="Norwegian"> Norwegian</label></div>
+                                <div><label><input type="checkbox" id="plLang" name="language" value="Polish"> Polish</label></div>
+                                <div><label><input type="checkbox" id="ptLang" name="language" value="Portuguese"> Portuguese</label></div>
+                                <div><label><input type="checkbox" id="roLang" name="language" value="Romanian"> Romanian</label></div>
+                                <div><label><input type="checkbox" id="ruLang" name="language" value="Russian"> Russian</label></div>
+                                <div><label><input type="checkbox" id="skLang" name="language" value="Slovak"> Slovak</label></div>
+                                <div><label><input type="checkbox" id="svLang" name="language" value="Swedish"> Swedish</label></div>
+                                <div><label><input type="checkbox" id="taLang" name="language" value="Tamil"> Tamil</label></div>
+                                <div><label><input type="checkbox" id="thLang" name="language" value="Thai"> Thai</label></div>
+                                <div><label><input type="checkbox" id="trLang" name="language" value="Turkish"> Turkish</label></div>
+                                <div><label><input type="checkbox" id="ukLang" name="language" value="Ukrainian"> Ukrainian</label></div>
+                                <div><label><input type="checkbox" id="viLang" name="language" value="Vietnamese"> Vietnamese</label></div>
+                                <div><label><input type="checkbox" id="zhLang" name="language" value="Chinese"> Chinese</label></div>
+                            </div>
+                            <button class="clear-button">
+                                <i class="fa-solid fa-eraser"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="result-container" id="resultContent"></div>
+        </main>
+    </div>
+
+    <!-- Floating button to show sidebar when hidden -->
+    <button id="showSidebarButton" class="show-sidebar-button hidden" onclick="toggleSidebar()">☰</button>
+
+    <!-- Include Readability and Sentiment using CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/readability/0.5.0/Readability.min.js"></script>
+    <!-- Link to the external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>

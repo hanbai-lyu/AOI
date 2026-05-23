@@ -1,0 +1,543 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Prevent scroll */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+:root {
+    /* Light Theme */
+    --bg-color: #ffffff;
+    --hover-color: #b3b3b3;
+    --scroll-color: #cccccc;
+    --title-color: #483D8B;
+    --text-color: #000000;
+    --time-color: #556B2F;
+    --locale-color: #008B8B;
+    --sidebar-bg: #f0f0f0;
+    --search-bg: #e0e0e0;
+}
+
+.dark-mode {
+    /* Dark Theme */
+    --bg-color: #181818;
+    --hover-color: #777777;
+    --scroll-color: #555555;
+    --title-color: #87CEFA;
+    --text-color: #ffffff;
+    --time-color: #90EE90;
+    --locale-color: #ADD8E6;
+    --sidebar-bg: #242424;
+    --search-bg: #333333;
+}
+
+/* Apply dark mode if the system theme is dark, but override with user preference */
+@media (prefers-color-scheme: dark) {
+    :root:not(.light-mode) {
+        /* Dark mode if user hasn't overridden */
+        --bg-color: #181818;
+        --hover-color: #777777;
+        --scroll-color: #555555;
+        --title-color: #87CEFA;
+        --text-color: #ffffff;
+        --time-color: #90EE90;
+        --locale-color: #ADD8E6;
+        --sidebar-bg: #242424;
+        --search-bg: #333333;
+    }
+}
+
+/* Apply scrollbar styling to all elements */
+* {
+    scrollbar-width: thin; /* For Firefox */
+    scrollbar-color: var(--scroll-color) transparent; /* Thumb and track color for Firefox */
+}
+
+/* Webkit (Chrome, Safari) */
+*::-webkit-scrollbar {
+    width: 8px; /* Width of the scrollbar */
+    height: 8px; /* Height of the scrollbar for horizontal scroll */
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent; /* Track color */
+    border-radius: 10px; /* Rounded corners */
+    margin-left: 2px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: var(--scroll-color); /* Thumb color */
+    border-radius: 10px; /* Rounded corners */
+    border: 2px solid transparent; /* Adds space around thumb */
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: var(--hover-color); /* Darker on hover */
+}
+
+/* Container for app */
+.app-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    box-sizing: border-box;
+    width: 18vw;
+    height: 100vh;
+    background-color: var(--sidebar-bg);
+    color: var(--text-color);
+    padding: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease; /* Smooth hide/expand transition */
+    transform: translateX(0); /* Default position */
+    opacity: 1; /* Fully visible by default */
+}
+
+.sidebar.hide {
+    transform: translateX(-18vw); /* Slide off-screen */
+    opacity: 0; /* Fade out */
+}
+
+/* Expand button inside the sidebar */
+.expand-toggle {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+/* Floating button to show sidebar */
+.show-sidebar-button {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 5px;
+    outline: none;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none; /* Ensures the element cannot be interacted with */
+    transition: opacity 0.3s ease; /* Smooth transition for appearing/disappearing */
+}
+
+/* Inline title */
+.inline-title {
+    margin-left: 10px; /* Add space between the button and the title */
+    font-size: 16px; /* Adjust as needed */
+    color: var(--text-color); /* Use a variable or set a specific color */
+    vertical-align: middle; /* Align the text vertically in line with the button */
+}
+
+/* Sidebar search bar */
+#menuSearchInput {
+    width: 100%;
+    padding: 5px;
+    border-radius: 15px;
+    border: none;
+    outline: none;
+    margin-top: 10px;
+}
+
+/* History List */
+.history-list{
+    box-sizing: border-box;
+    padding: 5px;
+    max-height: 85vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.history-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 5px;
+    background-color: var(--search-bg);
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.history-list li span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-list li button {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    flex-shrink: 0; /* Prevent the button from shrinking */
+    margin-left: 10px;
+}
+
+.history-list li:hover {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.history-options-menu {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    padding: 0; /* Remove default padding around the menu */
+    background-color: var(--sidebar-bg);
+    border: 1px solid #ccc;
+}
+
+.history-options-menu button {
+    display: block;
+    text-align: left;
+    width: 100%;
+    padding: 5px;
+    margin: 2px 0;
+    background-color: var(--sidebar-bg);
+    color: var(--text-color);
+    border: none;
+    cursor: pointer;
+}
+.history-options-menu button:hover {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Floating button on the side */
+/* Container for the buttons */
+.side-button-container {
+    position: fixed;
+    top: 3vh;
+    right: 1vw;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Space between the buttons */
+}
+
+.side-button-container button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 5px;
+    outline: none;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Aligns the content at the top */
+    align-items: center;
+    background-color: var(--bg-color);
+    height: 100%; /* Takes full viewport height */
+    overflow: hidden; /* Prevent scrolling in the main container */
+    transition: margin-left 0.3s ease; /* Smooth sliding effect for main content */
+    margin-left: 0; /* Initial position */
+}
+
+.main-content.shifted {
+    margin-left: -18vw; /* Shift main content left to cover the sidebar space */
+}
+
+/* Search Container */
+.search-container {
+    text-align: center;
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-color);
+    z-index: 1;
+    padding: 15px 0;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: var(--search-bg);
+    padding: 10px;
+    border-radius: 25px;
+    width: 65vw;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    background: transparent;
+    color: var(--text-color);
+    outline: none;
+    border-radius: 25px;
+}
+
+.search-button, .advanced-search {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-color);
+    font-size: 18px;
+}
+
+.glow {
+    animation: icon-glow 1s infinite;
+    color: #0096ff; /* Adjust the glow color as needed */
+    text-shadow: 0 0 5px #0096ff, 0 0 10px #0096ff, 0 0 15px #0096ff;
+}
+
+.error {
+    color: #ff4d4d; /* Red background for error state */
+}
+
+@keyframes icon-glow {
+    0% {
+        text-shadow: 0 0 5px #0096ff, 0 0 10px #0096ff, 0 0 15px #0096ff;
+    }
+    50% {
+        text-shadow: 0 0 10px #0096ff, 0 0 20px #0096ff, 0 0 30px #0096ff;
+    }
+    100% {
+        text-shadow: 0 0 5px #0096ff, 0 0 10px #0096ff, 0 0 15px #0096ff;
+    }
+}
+
+.search-options {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.option {
+    margin: 0 10px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 15px;
+    background-color: var(--search-bg);
+    width: 14vw;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    text-align: left;
+    margin-left: 1vw;
+    top: 100%; /* Aligns the dropdown below the option */
+    background-color: var(--bg-color);
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    z-index: 997;
+    max-height: 75vh;
+    width: 12vw;
+    overflow-y: auto;
+}
+
+.time-input-group {
+    display: none;
+}
+
+.dropdown-search {
+    margin-bottom: 5px; /* Adjust the value as needed */
+}
+
+.clear-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: darkred;
+    padding: 5px;
+    outline: none;
+}
+
+/* Result Container */
+.result-container {
+    flex: 1; /* Takes up remaining space */
+    width: 65vw;
+    overflow-y: hidden; /* Enables vertical scrolling */
+    padding: 10px;
+}
+
+/* News Gallery */
+.news-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-height: 100%;
+    overflow-y: auto; /* Allows scrolling within the main content */
+}
+
+/* Article Item */
+.article-item {
+    flex-grow: 3;
+    background-color: var(--sidebar-bg);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.article-item h2 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 0;
+    color: var(--title-color);
+}
+
+.article-item p {
+    font-size: 14px;
+    color: var(--text-color);
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+    gap: 10px;
+}
+
+.button-container button {
+    background-color: var(--bg-color);
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button-container button:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.styled-textarea {
+    width: 98%; /* Match the container width */
+    height: 25vh;
+    margin-top: 10px;
+    padding: 10px; /* Add padding for readability */
+    border: 1px solid #ccc; /* Light border */
+    border-radius: 5px; /* Rounded corners */
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); /* Light shadow for depth */
+    font-family: 'Arial', sans-serif; /* Set font */
+    font-size: 14px; /* Adjust font size */
+    line-height: 1.5; /* Improve readability */
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+.sentiment-display{
+    margin-top: 10px;
+    margin-right: auto;
+    white-space: pre-line;
+    line-height: 1.5;
+}
+
+.popup-button-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Space between buttons */
+}
+
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.popupContainer {
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -20%);
+    padding: 20px;
+    border: 1px solid #ccc;
+    background-color: var(--sidebar-bg);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    width: 25vw;
+    border-radius: 8px;
+}
+
+.popupContainer h3 {
+    cursor: move;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+.popupContainer label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.popupContainer input[type="text"] {
+    width: calc(100% - 10px);
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.popupContainer button {
+    width: 45%;
+    padding: 8px 15px;
+    margin-top: 15px;
+    border: none;
+    background-color: #007BFF;
+    color: var(--text-color);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.popupContainer button:hover {
+    background-color: #0056b3;
+}
+
+.popupContainer button#cancelBtn {
+    background-color: var(--search-bg);
+}
+
+.popupContainer button#cancelBtn:hover {
+    background-color: var(--bg-color);
+}
+
+#clearSettingsBtn {
+    position: absolute;
+    width: auto;
+    top: 2vh;
+    right: 1vw;
+    border: none;
+    padding: 0;
+    background-color: var(--search-bg);
+}
+
+#clearSettingsBtn:hover {
+    background-color: var(--bg-color);
+}
