@@ -1,6 +1,4 @@
-# AOI
-
-AOI is a lightweight AI-powered web application for advanced news aggregation, processing, analysis, and insight generation using Large Language Models (LLMs).
+This is a lightweight AI-powered web application for advanced news aggregation, processing, analysis, and insight generation using Large Language Models (LLMs).
 
 This platform enables users to search, filter, summarize, analyze sentiment, and extract actionable insights from large volumes of news content in real time.
 
